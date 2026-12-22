@@ -5,6 +5,7 @@ from xml.sax.saxutils import escape
 
 from svgkit import BORDER, MUTED, TEXT, window
 
+NAME = "Tausif Nazir"
 USER = "BiparJoy"
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "info-card.svg"
@@ -35,7 +36,7 @@ def anim(i: int) -> str:
 
 
 def main() -> None:
-    title = f'{USER}<tspan fill="{MUTED}">@</tspan>github'
+    title = f'{escape(NAME)} <tspan fill="{MUTED}">· {USER}@github</tspan>'
     parts = [
         f'<text x="{X}" y="52" font-size="15" font-weight="700" fill="#39d353"{anim(0)}>{title}</text>',
         f'<line x1="{X}" y1="60" x2="{X + 150}" y2="60" stroke="{BORDER}" stroke-width="1.5"{anim(0)}/>',
